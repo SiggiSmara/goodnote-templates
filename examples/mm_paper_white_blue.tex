@@ -1,0 +1,103 @@
+\documentclass[a4paper]{article}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[margin=0mm]{geometry}
+\pagestyle{empty}
+
+% === CONFIGURATION ===
+
+% Margins (in mm)
+\newcommand{\MarginLeft}{20}
+\newcommand{\MarginRight}{20}
+\newcommand{\MarginTop}{22}
+\newcommand{\MarginBottom}{25}
+
+% Line widths (in pt)
+\newcommand{\LineWidthOne}{0.2}
+\newcommand{\LineWidthFive}{0.4}
+\newcommand{\LineWidthTen}{0.6}
+
+% Base colors
+\pagecolor{white}
+\newcommand{\BaseColor}{blue}
+
+% Grid colors
+\colorlet{Grid1mm}{\BaseColor!50}
+\colorlet{Grid5mm}{\BaseColor!75}
+\colorlet{Grid10mm}{\BaseColor}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,remember picture,overlay]
+
+  % A4 size in mm
+  \def\PageW{210}
+  \def\PageH{297}
+
+  % Usable area
+  \pgfmathtruncatemacro{\xMin}{\MarginLeft}
+  \pgfmathtruncatemacro{\xMax}{\PageW - \MarginRight}
+  \pgfmathtruncatemacro{\yMin}{\MarginBottom}
+  \pgfmathtruncatemacro{\yMax}{\PageH - \MarginTop}
+
+  % Shift to physical page origin
+  \begin{scope}[shift={(current page.south west)}]
+
+    % === 1 mm grid ===
+    % Vertical lines
+    \foreach \x in {\xMin,...,\xMax} {
+      \pgfmathtruncatemacro{\modFive}{mod(\x,5)}
+      \pgfmathtruncatemacro{\modTen}{mod(\x,10)}
+      \ifnum\modFive>0
+        \draw[Grid1mm, line width=\LineWidthOne pt] (\x,\yMin) -- (\x,\yMax);
+      \fi
+    }
+    % Horizontal lines
+    \foreach \y in {\yMax,...,\yMin} {
+      \pgfmathtruncatemacro{\modFive}{mod(\y,5)}
+      \pgfmathtruncatemacro{\modTen}{mod(\y,10)}
+      \ifnum\modFive>0
+        \draw[Grid1mm, line width=\LineWidthOne pt] (\xMin,\y) -- (\xMax,\y);
+      \fi
+    }
+
+    % === 5 mm grid ===
+    % Vertical lines
+    \foreach \x in {\xMin,...,\xMax} {
+      \pgfmathtruncatemacro{\modFive}{mod(\x,5)}
+      \pgfmathtruncatemacro{\modTen}{mod(\x,10)}
+      \ifnum\modFive=0
+        \ifnum\modTen>0
+          \draw[Grid5mm, line width=\LineWidthFive pt] (\x,\yMin) -- (\x,\yMax);
+        \fi
+      \fi
+    }
+    % Horizontal lines
+    \foreach \y in {\yMax,...,\yMin} {
+      \pgfmathtruncatemacro{\modFive}{mod(\y,5)}
+      \pgfmathtruncatemacro{\modTen}{mod(\y,10)}
+      \ifnum\modFive=0
+        \ifnum\modTen>0
+          \draw[Grid5mm, line width=\LineWidthFive pt] (\xMin,\y) -- (\xMax,\y);
+        \fi
+      \fi
+    }
+
+    % === 10 mm grid ===
+    % Vertical lines
+    \foreach \x in {\xMin,...,\xMax} {
+      \pgfmathtruncatemacro{\modTen}{mod(\x,10)}
+      \ifnum\modTen=0
+        \draw[Grid10mm, line width=\LineWidthTen pt] (\x,\yMin) -- (\x,\yMax);
+      \fi
+    }
+    % Horizontal lines
+    \foreach \y in {\yMax,...,\yMin} {
+      \pgfmathtruncatemacro{\modTen}{mod(\y,10)}
+      \ifnum\modTen=0
+        \draw[Grid10mm, line width=\LineWidthTen pt] (\xMin,\y) -- (\xMax,\y);
+      \fi
+    }
+
+  \end{scope}
+\end{tikzpicture}
+\end{document}

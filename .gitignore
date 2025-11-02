@@ -1,0 +1,51 @@
+# LaTeX .gitignore
+# Ignore common LaTeX intermediate and build files, editor metadata, and local build dirs.
+
+# LaTeX intermediate files
+*.aux
+*.bbl
+*.blg
+*.brf
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.toc
+*.fmt
+
+# latexmk and tracking files
+*.fdb_latexmk
+*.fls
+latexmkrc
+
+# SyncTeX and navigation files
+*.synctex.gz
+*.nav
+*.snm
+
+# Output formats you may want to keep (PDF) are not ignored by default;
+# uncomment the next line if you prefer to ignore generated PDFs.
+# *.pdf
+
+# Other TeX outputs
+*.dvi
+*.ps
+*.xdv
+
+# Editor/IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Build directories
+build/
+dist/
+
+# Mac/Windows hidden files
+._*
